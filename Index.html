@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeWork — Sistema de Monitoreo Industrial</title>
+
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="Variables.css">
+    <link rel="stylesheet" href="Base.css">
+    <link rel="stylesheet" href="Layout.css">
+    <link rel="stylesheet" href="Components.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- ─── SIDEBAR ─── -->
+        <aside class="sidebar">
+            <!-- Logo -->
+            <div class="sidebar-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <strong>SafeWork</strong>
+                    <span>ISO 45001 · YOLO v4</span>
+                </div>
+            </div>
+
+            <!-- System status -->
+            <div class="sidebar-status">
+                <span class="dot dot-ok dot-pulse"></span>
+                Sistema operativo
+            </div>
+
+            <!-- Navigation -->
+            <nav class="nav-section">
+                <div class="nav-label">Principal</div>
+
+                <div class="nav-item active" data-page="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                    </svg>
+                    Dashboard
+                </div>
+
+                <div class="nav-item" data-page="cameras">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M23 7l-7 5 7 5V7z" />
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                    </svg>
+                    Cámaras CCTV
+                </div>
+
+                <div class="nav-item" data-page="alerts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    Alertas & Eventos
+                    <span class="nav-badge">5</span>
+                </div>
+            </nav>
+
+            <nav class="nav-section">
+                <div class="nav-label">Gestión</div>
+
+                <div class="nav-item" data-page="employees">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                        <path d="M16 3.13a4 4 0 010 7.75" />
+                    </svg>
+                    Personal
+                </div>
+
+                <div class="nav-item" data-page="reports">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
+                    </svg>
+                    Reportes ISO 45001
+                </div>
+
+                <div class="nav-item" data-page="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+                    </svg>
+                    Configuración
+                </div>
+            </nav>
+
+            <!-- Footer -->
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-details">
+                        <div class="user-name">Admin SafeWork</div>
+                        <div class="user-role">Supervisor SST</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ─── TOPBAR ─── -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="page-title" id="page-title">Dashboard</div>
+                    <div class="page-breadcrumb" id="page-sub">SAFEWORK / INICIO</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" placeholder="Buscar empleado, cámara…">
+                </div>
+
+                <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);white-space:nowrap;">
+                    <span id="live-clock">00:00:00</span>
+                </div>
+
+                <div class="icon-btn" title="Notificaciones" onclick="UI.navigate('alerts')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 01-3.46 0" />
+                    </svg>
+                    <span class="notif-dot"></span>
+                </div>
+
+                <div class="icon-btn" title="Generar reporte" onclick="Reports.generate()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─── MAIN CONTENT ─── -->
+        <main class="main-content">
+
+            <div class="page active" id="page-dashboard">
+
+                <!-- Stats -->
+                <div class="stats-grid" id="stats-grid"></div>
+
+                <!-- Row 1: Gauge + Alert feed -->
+                <div class="content-grid" style="margin-bottom:var(--space-lg);">
+
+                    <!-- Compliance Gauge -->
+                    <div class="card">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Cumplimiento EPP</div>
+                                <div class="section-sub">Promedio de turno actual</div>
+                            </div>
+                            <span class="badge badge-ok">ISO 45001</span>
+                        </div>
+                        <div class="gauge-wrap">
+                            <div class="gauge-chart">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="gauge-track" id="gauge-track" cx="60" cy="60" r="54" />
+                                    <circle class="gauge-fill" id="gauge-fill" cx="60" cy="60" r="54"
+                                        stroke-dasharray="339.3" stroke-dashoffset="339.3" />
+                                </svg>
+                                <div class="gauge-center">
+                                    <div class="gauge-value" id="gauge-value">0</div>
+                                    <div class="gauge-unit">%</div>
+                                </div>
+                            </div>
+                            <div class="gauge-legend">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:var(--status-ok)"></div>
+                                    <span class="legend-label">Con EPP completo</span>
+                                    <span class="legend-value">5</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:var(--status-warn)"></div>
+                                    <span class="legend-label">EPP parcial</span>
+                                    <span class="legend-value">2</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:var(--status-danger)"></div>
+                                    <span class="legend-label">Sin EPP</span>
+                                    <span class="legend-value">1</span>
+                                </div>
+                                <hr class="divider">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background:var(--accent-primary)"></div>
+                                    <span class="legend-label">Objetivo diario</span>
+                                    <span class="legend-value">≥ 95%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert Feed -->
+                    <div class="card">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Alertas Activas</div>
+                                <div class="section-sub">En tiempo real — YOLO AI</div>
+                            </div>
+                            <button class="btn btn-ghost" style="font-size:12px;" onclick="UI.navigate('alerts')">Ver
+                                todas</button>
+                        </div>
+                        <div id="alert-feed-dash" class="alert-feed"></div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Bar chart + Zone map -->
+                <div class="content-grid">
+                    <!-- Activity Chart -->
+                    <div class="card">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Actividad Semanal</div>
+                                <div class="section-sub">Conformes vs infracciones</div>
+                            </div>
+                            <div style="display:flex;gap:12px;font-size:11px;font-family:var(--font-mono);">
+                                <span style="display:flex;align-items:center;gap:5px;color:var(--status-ok)"><span
+                                        style="width:10px;height:10px;background:currentColor;border-radius:2px;display:inline-block;"></span>Conformes</span>
+                                <span style="display:flex;align-items:center;gap:5px;color:var(--status-danger)"><span
+                                        style="width:10px;height:10px;background:currentColor;border-radius:2px;display:inline-block;"></span>Infrac.</span>
+                            </div>
+                        </div>
+                        <div class="bar-chart" id="bar-chart"></div>
+                        <div class="bar-labels" id="bar-labels"></div>
+                    </div>
+
+                    <!-- Zone Heatmap -->
+                    <div class="card">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Mapa de Zonas Calientes</div>
+                                <div class="section-sub">% incumplimiento por área</div>
+                            </div>
+                        </div>
+                        <div class="zone-grid" id="zone-map"></div>
+                        <div
+                            style="display:flex;gap:var(--space-md);margin-top:var(--space-md);font-size:11px;font-family:var(--font-mono);flex-wrap:wrap;">
+                            <span style="display:flex;align-items:center;gap:5px;color:var(--status-ok)"><span
+                                    style="width:10px;height:10px;background:#00e67618;border:1px solid #00e67640;border-radius:2px;display:inline-block;"></span>Bajo
+                                &lt;10%</span>
+                            <span style="display:flex;align-items:center;gap:5px;color:var(--status-warn)"><span
+                                    style="width:10px;height:10px;background:#ffd60018;border:1px solid #ffd60040;border-radius:2px;display:inline-block;"></span>Medio
+                                10-20%</span>
+                            <span style="display:flex;align-items:center;gap:5px;color:var(--accent-primary)"><span
+                                    style="width:10px;height:10px;background:#ff6b1a18;border:1px solid #ff6b1a40;border-radius:2px;display:inline-block;"></span>Alto
+                                20-35%</span>
+                            <span style="display:flex;align-items:center;gap:5px;color:var(--status-danger)"><span
+                                    style="width:10px;height:10px;background:#ff3d5720;border:1px solid #ff3d5744;border-radius:2px;display:inline-block;"></span>Crítico
+                                &gt;35%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page-cameras">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Cámaras CCTV</div>
+                        <div class="section-sub">6 cámaras — 5 en línea · 1 offline</div>
+                    </div>
+                    <div style="display:flex;gap:var(--space-sm);">
+                        <span class="badge badge-ok">5 Online</span>
+                        <span class="badge badge-danger">1 Offline</span>
+                    </div>
+                </div>
+                <div class="camera-grid" id="cameras-grid"></div>
+            </div>
+
+
+            <div class="page" id="page-alerts">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Alertas & Eventos</div>
+                        <div class="section-sub">Detecciones YOLO en tiempo real</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="UI.toast('Exportando log de alertas…','info')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Exportar Log
+                    </button>
+                </div>
+
+                <div class="filter-bar" id="alert-filters">
+                    <div class="filter-chip active" data-filter="all" onclick="Alerts.setFilter('all')">Todas</div>
+                    <div class="filter-chip" data-filter="critical" onclick="Alerts.setFilter('critical')">Críticas
+                    </div>
+                    <div class="filter-chip" data-filter="warning" onclick="Alerts.setFilter('warning')">Advertencias
+                    </div>
+                    <div class="filter-chip" data-filter="info" onclick="Alerts.setFilter('info')">Información</div>
+                    <div class="filter-chip" data-filter="resolved" onclick="Alerts.setFilter('resolved')">Resueltas
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div id="alert-list"></div>
+                </div>
+            </div>
+
+            <div class="page" id="page-employees">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Gestión de Personal</div>
+                        <div class="section-sub">Registro de empleados y cumplimiento EPP</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="Employees.openAdd()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Agregar Empleado
+                    </button>
+                </div>
+
+                <!-- Filters + Search -->
+                <div
+                    style="display:flex;gap:var(--space-md);margin-bottom:var(--space-lg);flex-wrap:wrap;align-items:center;">
+                    <div class="filter-bar" id="emp-filters" style="margin:0;">
+                        <div class="filter-chip active" data-filter="all" onclick="Employees.setFilter('all')">Todos
+                        </div>
+                        <div class="filter-chip" data-filter="active" onclick="Employees.setFilter('active')">Activos
+                        </div>
+                        <div class="filter-chip" data-filter="warning" onclick="Employees.setFilter('warning')">
+                            Advertencia</div>
+                        <div class="filter-chip" data-filter="danger" onclick="Employees.setFilter('danger')">Alto
+                            Riesgo</div>
+                    </div>
+                    <div class="topbar-search" style="margin-left:auto;width:220px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"
+                            height="14">
+                            <circle cx="11" cy="11" r="8" />
+                            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <input type="text" id="emp-search" placeholder="Buscar nombre, área…">
+                    </div>
+                </div>
+
+                <div class="card" style="padding:0;">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Empleado</th>
+                                    <th>Área / Zona</th>
+                                    <th>Turno</th>
+                                    <th>Cumplimiento</th>
+                                    <th>EPP</th>
+                                    <th>Infracciones</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="emp-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page-reports">
+                <div class="section-header">
+                    <div>
+                        <div class="section-title">Reportes ISO 45001</div>
+                        <div class="section-sub">Auditoría y cumplimiento normativo</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="Reports.generate()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        Generar PDF
+                    </button>
+                </div>
+
+                <div class="content-grid">
+                    <div class="card" style="grid-column:1/-1;">
+                        <div class="section-header">
+                            <div>
+                                <div class="section-title">Resumen Ejecutivo — Semana Actual</div>
+                                <div class="section-sub">Conforme a norma ISO 45001:2018</div>
+                            </div>
+                            <span class="badge badge-info">BORRADOR</span>
+                        </div>
+                        <div id="report-summary"></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page-settings">
+                <div class="section-header">
+                    <div class="section-title">Configuración del Sistema</div>
+                    <div class="section-sub">Parámetros operativos SafeWork</div>
+                </div>
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="section-title" style="margin-bottom:var(--space-md);font-size:16px;">Detección YOLO
+                        </div>
+                        <div class="form-group" style="margin-bottom:var(--space-md);">
+                            <label class="form-label">Confianza mínima de detección</label>
+                            <input class="input" type="range" min="50" max="99" value="75"
+                                oninput="this.nextElementSibling.textContent=this.value+'%'">
+                            <span
+                                style="font-family:var(--font-mono);font-size:13px;color:var(--accent-primary);">75%</span>
+                        </div>
+                        <div class="form-group" style="margin-bottom:var(--space-md);">
+                            <label class="form-label">FPS mínimo por cámara</label>
+                            <select class="input">
+                                <option>15 FPS</option>
+                                <option selected>25 FPS</option>
+                                <option>30 FPS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">EPP a detectar</label>
+                            <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+                                ${['Casco de seguridad','Chaleco reflectante','Guantes de protección'].map(e => `
+                                <label
+                                    style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--text-secondary);">
+                                    <input type="checkbox" checked
+                                        style="accent-color:var(--accent-primary);width:14px;height:14px;">
+                                    ${e}
+                                </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="section-title" style="margin-bottom:var(--space-md);font-size:16px;">Alertas &
+                            Notificaciones</div>
+                        <div class="form-group" style="margin-bottom:var(--space-md);">
+                            <label class="form-label">Canal de alertas</label>
+                            <select class="input">
+                                <option>Telegram</option>
+                                <option>WhatsApp</option>
+                                <option>Email</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:var(--space-md);">
+                            <label class="form-label">Token / Webhook</label>
+                            <input class="input" type="text" placeholder="bot:TOKEN o webhook URL">
+                        </div>
+                        <div class="form-group" style="margin-bottom:var(--space-md);">
+                            <label class="form-label">Umbral de alerta crítica</label>
+                            <input class="input" type="number" value="3" min="1" max="10">
+                            <span style="font-size:11px;color:var(--text-muted);margin-top:2px;">Infracciones antes de
+                                escalar</span>
+                        </div>
+                        <button class="btn btn-primary" style="margin-top:var(--space-sm);"
+                            onclick="UI.toast('Configuración guardada','ok')">
+                            Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main><!-- end main-content -->
+    </div><!-- end app-shell -->
+
+
+    <!-- Employee Modal -->
+    <div class="modal-overlay" id="emp-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title" id="emp-modal-title">Agregar Empleado</div>
+                <div class="modal-close" onclick="UI.closeModal('emp-modal')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </div>
+            </div>
+            <div class="modal-body" id="emp-form">
+                <div class="form-grid">
+                    <div class="form-group" style="grid-column:1/-1;">
+                        <label class="form-label">Nombre completo *</label>
+                        <input class="input" id="emp-name" type="text" placeholder="Ej: Carlos Mamani Quispe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Área / Zona</label>
+                        <select class="input" id="emp-area">
+                            <option>Zona A – Fundición</option>
+                            <option>Zona B – Soldadura</option>
+                            <option>Zona C – Maquinaria</option>
+                            <option>Zona D – Almacén</option>
+                            <option>Zona E – Patio</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Turno</label>
+                        <select class="input" id="emp-shift">
+                            <option>Mañana</option>
+                            <option>Tarde</option>
+                            <option>Noche</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Estado inicial</label>
+                        <select class="input" id="emp-status">
+                            <option value="active">Activo</option>
+                            <option value="warning">Advertencia</option>
+                            <option value="danger">Riesgo Alto</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="UI.closeModal('emp-modal')">Cancelar</button>
+                <button class="btn btn-primary" onclick="Employees.save()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal" style="max-width:380px;">
+            <div class="modal-header">
+                <div class="modal-title">Confirmar acción</div>
+                <div class="modal-close" onclick="UI.closeModal('confirm-modal')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-msg" style="color:var(--text-secondary);font-size:14px;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="UI.closeModal('confirm-modal')">Cancelar</button>
+                <button class="btn btn-danger" id="confirm-ok">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+
+    <script src="Data.js"></script>
+    <script src="Ui.js"></script>
+    <script src="Dashboard.js"></script>
+    <script src="Employees.js"></script>
+    <script src="Alerts cameras reports.js"></script>
+    <script src="App.js"></script>
+
+</body>
+
+</html>
