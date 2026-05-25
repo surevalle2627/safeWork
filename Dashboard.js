@@ -79,18 +79,42 @@ const Dashboard = {
       info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
       resolved: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`,
     };
-    document.getElementById('alert-feed-dash').innerHTML = active.map(a => `
-      <div class="alert-item ${a.type}">
-        <div class="alert-icon-wrap ${a.type}">${icons[a.type]}</div>
-        <div class="alert-body">
-          <div class="alert-title">${a.title}</div>
-          <div class="alert-meta">
-            <span>${a.employee !== '—' ? a.employee : a.camera}</span>
-            <span>${a.zone}</span>
-            <span>EPP: ${a.epp}</span>
+
+    const container = document.getElementById('alert-feed-dash');
+    if (!container) return;
+
+    if (!active.length) {
+      container.innerHTML = `
+        <div style="padding: 2.5rem 1.5rem; text-align: center; color: var(--text-muted); font-size: 13px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--status-ok)" stroke-width="2" width="24" height="24" style="margin: 0 auto 8px; display: block; opacity: 0.8;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span style="font-weight: 500; color: var(--text-secondary);">Cumplimiento Perfecto</span>
+          <div style="font-size: 11px; margin-top: 4px; opacity: 0.8;">No hay alertas activas en planta.</div>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = active.map(a => `
+      <div class="alert-item ${a.type}" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); border-left: 3px solid ${a.type === 'critical' ? 'var(--status-danger)' :
+        a.type === 'warning' ? 'var(--status-warn)' :
+          a.type === 'resolved' ? 'var(--status-ok)' : 'var(--status-info)'
+      };" onclick="UI.navigate('alerts')">
+        <div style="display: flex; align-items: center; gap: var(--space-md); min-width: 0; flex: 1;">
+          <div class="alert-icon-wrap ${a.type}">${icons[a.type]}</div>
+          <div class="alert-body" style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span class="alert-title" style="margin-bottom: 0;">${a.title}</span>
+              ${a.epp && a.epp !== '—' ? `<span class="badge badge-active" style="font-size: 9px; padding: 1px 6px; border-radius: 4px; background: var(--accent-glow); border: 1px solid var(--border-accent); color: var(--accent-primary);">EPP: ${a.epp}</span>` : ''}
+            </div>
+            <div class="alert-meta">
+              <span>${a.employee !== '—' ? a.employee : a.camera}</span>
+              <span>${a.zone}</span>
+            </div>
           </div>
         </div>
-        <div class="alert-time">${a.ago}</div>
+        <div class="alert-time" style="text-align: right; font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); flex-shrink: 0;">
+          ${a.ago}
+        </div>
       </div>
     `).join('');
   },

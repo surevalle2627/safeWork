@@ -14,13 +14,48 @@ const Alerts = {
         this.render();
     },
 
+    resolveAlert(id) {
+        const alert = SW_DATA.alerts.find(a => a.id === id);
+        if (alert) {
+            alert.status = 'resolved';
+            alert.type = 'resolved';
+            SW_DATA.kpis.activeAlerts = Math.max(0, SW_DATA.kpis.activeAlerts - 1);
+
+            // Re-render modules
+            this.render();
+            Dashboard.renderStats();
+            Dashboard.renderAlertFeed();
+
+            // Update sidebar navigation badge
+            const badge = document.querySelector('[data-page="alerts"] .nav-badge');
+            if (badge) {
+                badge.textContent = SW_DATA.kpis.activeAlerts;
+                if (SW_DATA.kpis.activeAlerts === 0) {
+                    badge.style.display = 'none';
+                }
+            }
+
+            UI.toast('Alerta resuelta con éxito', 'ok');
+        }
+    },
+
     render() {
         const list = SW_DATA.alerts.filter(a => this.filter === 'all' || a.type === this.filter || a.status === this.filter);
         const container = document.getElementById('alert-list');
         if (!container) return;
 
         if (!list.length) {
-            container.innerHTML = `<div style="padding: 2rem; text-align: center; color: var(--text-muted);">No hay alertas para este filtro.</div>`;
+            container.innerHTML = `
+                <div class="empty-state" style="padding: 3rem 1.5rem;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" style="width: 48px; height: 48px; margin: 0 auto 1rem; display: block; opacity: 0.5;">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <p style="color: var(--text-muted); font-size: 14px; font-weight: 500;">No hay alertas en esta categoría</p>
+                    <span style="font-size: 12px; color: var(--text-muted); opacity: 0.8;">Todo el personal cumple con los estándares ISO 45001.</span>
+                </div>
+            `;
             return;
         }
 
@@ -32,24 +67,56 @@ const Alerts = {
         };
 
         container.innerHTML = list.map(a => `
-            <div class="alert-item ${a.type}" style="padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; gap: 1rem;">
-                <div class="alert-icon-wrap ${a.type}" style="flex-shrink: 0; display:flex; align-items:center; justify-content:center; width: 40px; height: 40px; border-radius: 50%; ${a.type === 'critical' ? 'background: #ff3d5720; color: var(--status-danger)' :
-                a.type === 'warning' ? 'background: #ffd60020; color: var(--status-warn)' :
-                    a.type === 'resolved' ? 'background: #00e67620; color: var(--status-ok)' :
-                        'background: #00d4ff20; color: var(--accent-secondary)'}">
-                    ${icons[a.type] || icons.info}
-                </div>
-                <div style="flex-grow: 1;">
-                    <div style="font-weight: 600;">${a.title}</div>
-                    <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; gap: 1rem; margin-top: 0.25rem;">
-                        <span>Empleado: ${a.employee}</span>
-                        <span>Cámara: ${a.camera}</span>
-                        <span>Zona: ${a.zone}</span>
+            <div class="alert-item ${a.type}" style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); width: 100%; border-left: 4px solid ${a.type === 'critical' ? 'var(--status-danger)' :
+                a.type === 'warning' ? 'var(--status-warn)' :
+                    a.type === 'resolved' ? 'var(--status-ok)' : 'var(--status-info)'
+            }; background: var(--bg-card); padding: var(--space-md) var(--space-lg); border-radius: var(--radius-md); box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: var(--space-sm);">
+                
+                <!-- Left Details -->
+                <div style="display: flex; align-items: center; gap: var(--space-md); flex: 1; min-width: 0;">
+                    <div class="alert-icon-wrap ${a.type}" style="width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        ${icons[a.type] || icons.info}
+                    </div>
+                    <div class="alert-body" style="display: flex; flex-direction: column; gap: 6px; min-width: 0;">
+                        <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                            <span class="alert-title" style="font-size: 14px; font-weight: 600; color: var(--text-primary);">${a.title}</span>
+                            ${UI.statusBadge(a.type)}
+                            ${a.epp && a.epp !== '—' ? `<span class="badge badge-active" style="font-size: 10px; padding: 2px 8px; border-radius: 4px; background: var(--accent-glow); border: 1px solid var(--border-accent); color: var(--accent-primary);">EPP: ${a.epp}</span>` : ''}
+                        </div>
+                        <div class="alert-meta" style="display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap; margin-top: 2px;">
+                            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.03); padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 12px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="opacity: 0.7;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                <strong style="color: var(--text-muted); font-weight: 500;">Empleado:</strong> <span style="color: var(--text-primary); font-weight: 500;">${a.employee}</span>
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.03); padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 12px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="opacity: 0.7;"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                                <strong style="color: var(--text-muted); font-weight: 500;">Cámara:</strong> <span style="color: var(--text-primary); font-weight: 500;">${a.camera}</span>
+                            </span>
+                            <span style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.03); padding: 3px 10px; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 12px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="opacity: 0.7;"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <strong style="color: var(--text-muted); font-weight: 500;">Zona:</strong> <span style="color: var(--text-primary); font-weight: 500;">${a.zone}</span>
+                            </span>
+                        </div>
                     </div>
                 </div>
-                <div style="font-size: 0.85rem; color: var(--text-muted); text-align: right;">
-                    <div>${a.time}</div>
-                    <div>${a.ago}</div>
+
+                <!-- Right Actions & Time -->
+                <div style="display: flex; align-items: center; gap: var(--space-lg); flex-shrink: 0; margin-left: var(--space-md);">
+                    <div class="alert-time" style="text-align: right; display: flex; flex-direction: column; gap: 2px;">
+                        <span style="font-weight: 600; color: var(--text-primary); font-size: 13px; font-family: var(--font-mono);">${a.time}</span>
+                        <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">${a.ago}</span>
+                    </div>
+                    
+                    <div style="display: flex; gap: var(--space-xs);">
+                        ${a.status !== 'resolved' ? `
+                            <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 12px; height: 32px; display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; border: 1px solid rgba(0,230,118,0.3); background: rgba(0,230,118,0.05); color: var(--status-ok);" onclick="Alerts.resolveAlert('${a.id}')">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                                Resolver
+                            </button>
+                        ` : `
+                            <span class="badge badge-ok" style="font-size: 11px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; padding: 0 var(--space-md); font-family: var(--font-body); font-weight: 600;">✓ Resuelto</span>
+                        `}
+                    </div>
                 </div>
             </div>
         `).join('');
